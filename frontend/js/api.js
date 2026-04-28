@@ -126,6 +126,18 @@ const PersonalizeAPI = {
       method: 'POST',
       body: JSON.stringify({ patientData, goals })
     });
+  },
+
+  /**
+   * Cập nhật Digital Twin dựa trên thói quen (gọi AI)
+   * @param {Object} patientData
+   * @param {Object} habits - Thói quen (sleep, water, notes)
+   */
+  async twin(patientData, habits) {
+    return apiFetch('/api/personalize/twin', {
+      method: 'POST',
+      body: JSON.stringify({ patientData, habits })
+    });
   }
 };
 

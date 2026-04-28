@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -254,6 +254,10 @@
         <li><a href="library.html"                  id="nav-lib">📚 Thư viện</a></li>
       </ul>
 
+      <div class="user-actions" style="margin-right: 1rem;">
+        <a href="#" class="btn btn-sm btn-outline" id="nav-login-btn">Đăng nhập</a>
+        <a href="profile.html" class="btn btn-sm btn-glass" id="nav-profile-btn" style="display:none; color: var(--color-text);">👤 Profile</a>
+      </div>
       <a href="reception.html" class="navbar-patient-btn btn btn-sm" id="btn-start-exam">
         🧑‍⚕️ Bắt đầu khám
       </a>
@@ -483,6 +487,7 @@
 
   <script src="js/api.js"></script>
   <script src="js/patient.js"></script>
+  <script type="module" src="js/auth.js"></script>
   <script>
     // Particles background
     (function() {

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -150,8 +150,12 @@
         <li><a href="anatomy.html">🧬 Giải phẫu</a></li>
         <li><a href="analysis.html" class="active">🔬 Phân tích</a></li>
         <li><a href="prediction.html">🔮 Dự đoán</a></li>
-        <li><a href="library.html">📚 Thư viện</a></li>
+        <li><a href="personalize.html">🌱 Kế hoạch</a></li>
       </ul>
+      <div class="user-actions" style="margin-right: 1rem;">
+        <a href="#" class="btn btn-sm btn-outline" id="nav-login-btn">Đăng nhập</a>
+        <a href="profile.html" class="btn btn-sm btn-glass" id="nav-profile-btn" style="display:none; color: var(--color-text);">👤 Profile</a>
+      </div>
       <a href="reception.html" class="navbar-patient-btn btn btn-sm">🧑‍⚕️ Hồ sơ</a>
     </div>
   </nav>
@@ -277,6 +281,7 @@
 
   <script src="js/api.js"></script>
   <script src="js/patient.js"></script>
+  <script type="module" src="js/auth.js"></script>
   <script>
     // Lifestyle toggle
     document.querySelectorAll('.lifestyle-item').forEach(item => {
@@ -363,6 +368,11 @@
             <div class="impact-reason">${organ.reason}</div>
           `;
           impactCt.appendChild(div);
+
+          // Cập nhật BioAuth Map (Sinh học 11 - Cơ quan)
+          if(window.BioAuth && window.BioAuth.currentUser) {
+             window.BioAuth.addKnowledge('biology11', organ.organ);
+          }
         });
 
         // Animate progress bars
